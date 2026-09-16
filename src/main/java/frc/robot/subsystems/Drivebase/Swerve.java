@@ -33,9 +33,9 @@ import edu.wpi.first.wpilibj2.command.Subsystem;
 import edu.wpi.first.wpilibj2.command.sysid.SysIdRoutine;
 import frc.robot.Constants.SwerveConstants;
 import frc.robot.subsystems.Drivebase.TunerConstantsB.TunerSwerveDrivetrain;
-// import frc.robot.subsystems.vision.limelight.LimelightMT2;
-// import frc.robot.subsystems.vision.poseobservers.PoseObservation;
-// import frc.lib.utils.VisionValidation;
+import frc.robot.subsystems.vision.limelight.LimelightMT2;
+import frc.robot.subsystems.vision.poseobservers.PoseObservation;
+
 
 /**
  * Class that extends the Phoenix 6 SwerveDrivetrain class and implements
@@ -62,6 +62,9 @@ public class Swerve extends TunerSwerveDrivetrain implements Subsystem {
 
     private static final double ODOMETRY_UPDATE_FREQUENCY = 250;
     private static final Matrix<N3, N1> ODOMETRY_STD_DEVS = VecBuilder.fill(0.001, 0.001, 0.00003);
+
+    PoseObservation poseObservation;
+    List<LimelightMT2> limelights;
     
 
 
@@ -205,6 +208,7 @@ public class Swerve extends TunerSwerveDrivetrain implements Subsystem {
          * @param modules               Constants for each specific module
          */
         public Swerve(
+            List<LimelightMT2> limelights,
             SwerveDrivetrainConstants drivetrainConstants,
             SwerveModuleConstants<?, ?, ?>... modules
         ) {
@@ -215,7 +219,9 @@ public class Swerve extends TunerSwerveDrivetrain implements Subsystem {
             VecBuilder.fill(0, 0, 0),
             modules
             );
-        
+
+            this.limelights = limelights;
+
     }
 
     /**
@@ -257,49 +263,32 @@ public class Swerve extends TunerSwerveDrivetrain implements Subsystem {
     private static final double MAX_POSE_JUMP_METERS = 1.0;
     private static final double MAX_GYRO_RATE_DEG_PER_SEC = 720.0;
 
-    // private void handleObservation() {
-    //     limelights.forEach(limelight -> {
-    //         poseObservation = limelight.getPoseObservation();
+    private void handleObservation() {
+        limelights.forEach(limelight -> {
+            poseObservation = limelight.getPoseObservation();
 
-    //         // Skip invalid observations
-    //         if (poseObservation == null || poseObservation.estimatedPosition() == null) {
-    //             return;
-    //         }
+            // Skip invalid observations
+            if (poseObservation == null || poseObservation.estimatedPosition() == null) {
+                return;
+            }
 
-    //         Pose2d visionPose = poseObservation.estimatedPosition();
+            Pose2d visionPose = poseObservation.estimatedPosition();
 
-    //         // Field boundary check - reject poses outside field
-    //         if (VisionValidation.isPoseOutsideField(visionPose)) {
-    //             return;
-    //         }
 
-            // Pose-jump rejection - disabled to trust Kalman filter for large corrections.
-            // Kept as a safeguard that can be re-enabled if needed.
-            // Pose2d currentPose = getState().Pose;
-            // if (VisionValidation.isPoseJumpTooLarge(currentPose, visionPose, MAX_POSE_JUMP_METERS)) {
-            //     return;
-            // }
-
-    //         // Gyro-rate filter - reject vision during fast rotation
-    //         double gyroRate = getPigeon2().getAngularVelocityZWorld().getValueAsDouble();
-    //         if (VisionValidation.isGyroRateTooHigh(gyroRate, MAX_GYRO_RATE_DEG_PER_SEC)) {
-    //             return;
-    //         }
-
-    //         // addVisionMeasurement(
-    //         //     visionPose,
-    //         //     Utils.fpgaToCurrentTime(poseObservation.detectionTimestamp()),
-    //         //     poseObservation.poseEstimationStdDevs()
-    //         // );
-    //     });
-    // }
+            addVisionMeasurement(
+                visionPose,
+                Utils.fpgaToCurrentTime(poseObservation.detectionTimestamp()),
+                poseObservation.poseEstimationStdDevs()
+            );
+        });
+    }
 
     @Override
     public void periodic() {
 
         Logger.recordOutput("Swerve3Gyro Yaw", getPigeon2().getRotation2d().getDegrees());
 
-        // handleObservation();
+        handleObservation();
     
         if (!m_hasAppliedOperatorPerspective || DriverStation.isDisabled()) {
             DriverStation.getAlliance().ifPresent(allianceColor -> {

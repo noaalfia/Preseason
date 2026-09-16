@@ -102,5 +102,15 @@ public final class Constants {
 
     }
 
+    public static final class VisionConstants {
+
+        public static final int LLIMU_MODE = 0;
+        public static final double STD_DEVS_ROTATION_MT2 = Double.POSITIVE_INFINITY;
+        public static final double STDDEV_MULTITAG_MULTIPLIER = 0.5;
+
+        public static final String LIMELIGHT_A_NAME = "limelight-reze";
+        public static final String LIMELIGHT_B_NAME = "limelight-yoru";
+    }
+
 }
 
