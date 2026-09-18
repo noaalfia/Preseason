@@ -10,11 +10,11 @@ import com.ctre.phoenix6.Utils;
 import com.ctre.phoenix6.swerve.SwerveDrivetrainConstants;
 import com.ctre.phoenix6.swerve.SwerveModuleConstants;
 import com.ctre.phoenix6.swerve.SwerveRequest;
-// import com.pathplanner.lib.auto.AutoBuilder;
-// import com.pathplanner.lib.config.PIDConstants;
-// import com.pathplanner.lib.config.RobotConfig;
-// import com.pathplanner.lib.controllers.PPHolonomicDriveController;
-// import com.pathplanner.lib.path.PathConstraints;
+import com.pathplanner.lib.auto.AutoBuilder;
+import com.pathplanner.lib.config.PIDConstants;
+import com.pathplanner.lib.config.RobotConfig;
+import com.pathplanner.lib.controllers.PPHolonomicDriveController;
+import com.pathplanner.lib.path.PathConstraints;
 
 import org.littletonrobotics.junction.Logger;
 import edu.wpi.first.math.Matrix;
@@ -36,7 +36,6 @@ import frc.robot.subsystems.Drivebase.TunerConstantsB.TunerSwerveDrivetrain;
 import frc.robot.subsystems.vision.limelight.LimelightMT2;
 import frc.robot.subsystems.vision.poseobservers.PoseObservation;
 
-
 /**
  * Class that extends the Phoenix 6 SwerveDrivetrain class and implements
  * Subsystem so it can easily be used in command-based projects.
@@ -46,7 +45,7 @@ public class Swerve extends TunerSwerveDrivetrain implements Subsystem {
     private static final double kSimLoopPeriod = 0.005; // 5 ms
     private Notifier m_simNotifier = null;
     private double m_lastSimTime;
-    // private RobotConfig config;
+    private RobotConfig config;
     /* Blue alliance sees forward as 0 degrees (toward red alliance wall) */
     private static final Rotation2d kBlueAlliancePerspectiveRotation = Rotation2d.kZero;
     /* Red alliance sees forward as 180 degrees (toward blue alliance wall) */
@@ -62,41 +61,40 @@ public class Swerve extends TunerSwerveDrivetrain implements Subsystem {
 
     private static final double ODOMETRY_UPDATE_FREQUENCY = 250;
     private static final Matrix<N3, N1> ODOMETRY_STD_DEVS = VecBuilder.fill(0.001, 0.001, 0.00003);
-
-    PoseObservation poseObservation;
-    List<LimelightMT2> limelights;
     
+    private List<LimelightMT2> limelights;
+    private PoseObservation poseObservation;
 
 
-        // private void configureAutoBuilder() {
-        //     try {
-        //         config = RobotConfig.fromGUISettings();
-        //         AutoBuilder.configure(
-        //             () -> getState().Pose,   // Supplier of current robot pose
-        //             this::resetPose,         // Consumer for seeding pose against auto
-        //             () -> getState().Speeds, // Supplier of current robot speeds
-        //             // Consumer of ChassisSpeeds and feedforwards to drive the robot
-        //             (speeds, feedforwards) -> setControl(
-        //                 pathApplyRobotSpeeds.withSpeeds(speeds)
-        //                     .withWheelForceFeedforwardsX(feedforwards.robotRelativeForcesXNewtons())
-        //                     .withWheelForceFeedforwardsY
-        //                     (feedforwards.robotRelativeForcesYNewtons())
-        //             ),
-        //             new PPHolonomicDriveController(
-        //                 // PID constants for translation
-        //                 new PIDConstants(2, 0, 0),
-        //                 // PID constants for rotation
-        //                 new PIDConstants(2, 0, 0)
-        //             ),
-        //             config,
-        //             // Assume the path needs to be flipped for Red vs Blue, this is normally the case
-        //             () -> DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red,
-        //             this // Subsystem for requirements
-        //         );
-        //     } catch (Exception ex) {
-        //         DriverStation.reportError("Failed to load PathPlanner config and configure AutoBuilder", ex.getStackTrace());
-        //     }
-        // }
+        private void configureAutoBuilder() {
+            try {
+                config = RobotConfig.fromGUISettings();
+                AutoBuilder.configure(
+                    () -> getState().Pose,   // Supplier of current robot pose
+                    this::resetPose,         // Consumer for seeding pose against auto
+                    () -> getState().Speeds, // Supplier of current robot speeds
+                    // Consumer of ChassisSpeeds and feedforwards to drive the robot
+                    (speeds, feedforwards) -> setControl(
+                        pathApplyRobotSpeeds.withSpeeds(speeds)
+                            .withWheelForceFeedforwardsX(feedforwards.robotRelativeForcesXNewtons())
+                            .withWheelForceFeedforwardsY
+                            (feedforwards.robotRelativeForcesYNewtons())
+                    ),
+                    new PPHolonomicDriveController(
+                        // PID constants for translation
+                        new PIDConstants(2, 0, 0),
+                        // PID constants for rotation
+                        new PIDConstants(2, 0, 0)
+                    ),
+                    config,
+                    // Assume the path needs to be flipped for Red vs Blue, this is normally the case
+                    () -> DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red,
+                    this // Subsystem for requirements
+                );
+            } catch (Exception ex) {
+                DriverStation.reportError("Failed to load PathPlanner config and configure AutoBuilder", ex.getStackTrace());
+            }
+        }
     
         /* SysId routine for characterizing translation. This is used to find PID gains for the drive motors. */
         private final SysIdRoutine m_sysIdRoutineTranslation = new SysIdRoutine(
@@ -188,7 +186,7 @@ public class Swerve extends TunerSwerveDrivetrain implements Subsystem {
         ) {
             super(drivetrainConstants, odometryUpdateFrequency, odometryStandardDeviation, visionStandardDeviation, modules);
             
-            // configureAutoBuilder();
+            configureAutoBuilder();
             
             if (Utils.isSimulation()) {
                 startSimThread();
@@ -219,9 +217,8 @@ public class Swerve extends TunerSwerveDrivetrain implements Subsystem {
             VecBuilder.fill(0, 0, 0),
             modules
             );
-
-            this.limelights = limelights;
-
+        
+        this.limelights = limelights;
     }
 
     /**
@@ -256,24 +253,17 @@ public class Swerve extends TunerSwerveDrivetrain implements Subsystem {
         return m_sysIdRoutineToApply.dynamic(direction);
     }
 
-    // public RobotConfig getConfig() {
-    //     return config;
-    // }
+    public RobotConfig getConfig() {
+        return config;
+    }
 
-    private static final double MAX_POSE_JUMP_METERS = 1.0;
-    private static final double MAX_GYRO_RATE_DEG_PER_SEC = 720.0;
 
     private void handleObservation() {
         limelights.forEach(limelight -> {
             poseObservation = limelight.getPoseObservation();
 
-            // Skip invalid observations
-            if (poseObservation == null || poseObservation.estimatedPosition() == null) {
-                return;
-            }
 
             Pose2d visionPose = poseObservation.estimatedPosition();
-
 
             addVisionMeasurement(
                 visionPose,
@@ -316,9 +306,9 @@ public class Swerve extends TunerSwerveDrivetrain implements Subsystem {
         resetPose(new Pose2d(previousPose, getState().Pose.getRotation()));
     }
 
-    // public Command pathfind(Pose2d pose, PathConstraints constraints) {
-    // return AutoBuilder.pathfindToPose(pose, constraints);
-    // }
+    public Command pathfind(Pose2d pose, PathConstraints constraints) {
+    return AutoBuilder.pathfindToPose(pose, constraints);
+    }
 
     public void resetRotation() {
         resetRotation(new Rotation2d());

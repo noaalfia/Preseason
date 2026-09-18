@@ -1,0 +1,199 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 3.302,
+        "y": 7.45
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 3.552,
+        "y": 7.45
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.592,
+        "y": 7.45
+      },
+      "prevControl": {
+        "x": 5.342706991979834,
+        "y": 7.468788191830443
+      },
+      "nextControl": {
+        "x": 5.841293008020165,
+        "y": 7.431211808169557
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 6.730299572039942,
+        "y": 5.296519258202568
+      },
+      "prevControl": {
+        "x": 6.688697246210973,
+        "y": 6.502986707242686
+      },
+      "nextControl": {
+        "x": 6.794992867332382,
+        "y": 3.4204136947218258
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.966918687589158,
+        "y": 5.723495007132667
+      },
+      "prevControl": {
+        "x": 6.057489300998572,
+        "y": 2.8381740370898734
+      },
+      "nextControl": {
+        "x": 5.950666602850668,
+        "y": 6.241239992373136
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.966918687589158,
+        "y": 7.327888730385164
+      },
+      "prevControl": {
+        "x": 5.966918687589158,
+        "y": 6.098888730385165
+      },
+      "nextControl": {
+        "x": 5.966918687589158,
+        "y": 7.577888730385164
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.418002853067047,
+        "y": 7.45
+      },
+      "prevControl": {
+        "x": 5.953980028530669,
+        "y": 7.392582025677603
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [
+    {
+      "waypointRelativePos": 0.31343283582089587,
+      "rotationDegrees": -90.0
+    },
+    {
+      "waypointRelativePos": 1.4968017057569416,
+      "rotationDegrees": -90.88230338406942
+    },
+    {
+      "waypointRelativePos": 2.09168443496798,
+      "rotationDegrees": -109.5816932316876
+    },
+    {
+      "waypointRelativePos": 2.4307036247334635,
+      "rotationDegrees": 163.6850815175856
+    },
+    {
+      "waypointRelativePos": 2.8656716417910046,
+      "rotationDegrees": 109.38436360112465
+    },
+    {
+      "waypointRelativePos": 3,
+      "rotationDegrees": 110.22485943172767
+    },
+    {
+      "waypointRelativePos": 4.040511727078792,
+      "rotationDegrees": -179.1104663101916
+    }
+  ],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.5185685347738062,
+      "maxWaypointRelativePos": 1.3180283592167714,
+      "constraints": {
+        "maxVelocity": 2.5,
+        "maxAcceleration": 3.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    },
+    {
+      "name": "Constraints Zone 2",
+      "minWaypointRelativePos": 3,
+      "maxWaypointRelativePos": 3.5,
+      "constraints": {
+        "maxVelocity": 2.5,
+        "maxAcceleration": 3.0,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    },
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 2.657663740715738,
+      "maxWaypointRelativePos": 3,
+      "constraints": {
+        "maxVelocity": 4.5,
+        "maxAcceleration": 4.5,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "IntakeAutoRun",
+      "waypointRelativePos": 0.6,
+      "endWaypointRelativePos": 3.0,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "IntakeAutoRun"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 4.5,
+    "maxAcceleration": 4.5,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 179.24615166692922
+  },
+  "reversed": false,
+  "folder": "Left Neutral",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": -69.096
+  },
+  "useDefaultConstraints": true
+}

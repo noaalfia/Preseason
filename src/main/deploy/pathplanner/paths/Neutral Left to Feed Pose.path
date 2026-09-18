@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 6.663626506024096,
+        "y": 7.405520684736091
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 6.933423219669612,
+        "y": 7.405756315053685
+      },
+      "isLocked": false,
+      "linkedName": "Neutral Left"
+    },
+    {
+      "anchor": {
+        "x": 7.735236994219653,
+        "y": 6.022011560693642
+      },
+      "prevControl": {
+        "x": 7.46491011235955,
+        "y": 6.01205617977528
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Feed Pose"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.5,
+    "maxAcceleration": 4.5,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 180.0
+  },
+  "reversed": false,
+  "folder": "Feed",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 114.22774531795432
+  },
+  "useDefaultConstraints": true
+}

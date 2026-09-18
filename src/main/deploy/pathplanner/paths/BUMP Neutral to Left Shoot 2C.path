@@ -1,0 +1,123 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 6.052,
+        "y": 5.609
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 5.969033747096411,
+        "y": 5.844831721528589
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.314,
+        "y": 5.84
+      },
+      "prevControl": {
+        "x": 3.2493069689841576,
+        "y": 5.47773102294292
+      },
+      "nextControl": {
+        "x": 3.5154625368047703,
+        "y": 6.968152847031016
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 3.522,
+        "y": 7.393
+      },
+      "prevControl": {
+        "x": 3.2810451582909876,
+        "y": 7.326360940455424
+      },
+      "nextControl": {
+        "x": 3.762954841709011,
+        "y": 7.459639059544575
+      },
+      "isLocked": false,
+      "linkedName": null
+    },
+    {
+      "anchor": {
+        "x": 5.34586305278174,
+        "y": 7.393
+      },
+      "prevControl": {
+        "x": 5.009192865714395,
+        "y": 7.393
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": null
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [
+    {
+      "name": "Constraints Zone",
+      "minWaypointRelativePos": 0.9151364764268008,
+      "maxWaypointRelativePos": 1.76,
+      "constraints": {
+        "maxVelocity": 0.5,
+        "maxAcceleration": 4.5,
+        "maxAngularVelocity": 540.0,
+        "maxAngularAcceleration": 720.0,
+        "nominalVoltage": 12.0,
+        "unlimited": false
+      }
+    }
+  ],
+  "pointTowardsZones": [],
+  "eventMarkers": [
+    {
+      "name": "shootAutoSOTM",
+      "waypointRelativePos": 0.9939230249831108,
+      "endWaypointRelativePos": 2.0,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "shootAutoSOTM"
+        }
+      }
+    },
+    {
+      "name": "UsePathplanner",
+      "waypointRelativePos": 1.76,
+      "endWaypointRelativePos": 3.0,
+      "command": {
+        "type": "named",
+        "data": {
+          "name": "UsePathplanner"
+        }
+      }
+    }
+  ],
+  "globalConstraints": {
+    "maxVelocity": 4.5,
+    "maxAcceleration": 4.5,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -92.545
+  },
+  "reversed": false,
+  "folder": "Left Shoot",
+  "idealStartingState": {
+    "velocity": 4.5,
+    "rotation": -66.99
+  },
+  "useDefaultConstraints": true
+}
