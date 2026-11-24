@@ -12,7 +12,9 @@ import edu.wpi.first.math.interpolation.InterpolatingDoubleTreeMap;
 
 import static edu.wpi.first.units.Units.*;
 
+import java.util.List;
 
+import frc.robot.Constants.DToTConstants;
 import frc.robot.subsystems.Drivebase.TunerConstantsB;
 public final class Constants {
 
@@ -162,6 +164,14 @@ public final class Constants {
         public static final double TOLERANCE_RAD = Math.toRadians(0.5);
     }
 
+    public static final class IntakeHeadingSnapConstants {
+        public static final double HEADING_KP = 6.5;
+        public static final double HEADING_KI = 0.0;
+        public static final double HEADING_KD = 0.1;
+        public static final double HEADING_KS = 0.25;   
+        public static final double TOLERANCE_RAD = Math.toRadians(0.5);
+    }
+
 
     public static final class IOConstants {
         public static double TIME_UPDATE = 0.02;
@@ -175,7 +185,7 @@ public final class Constants {
         public static final double STD_DEVS_ROTATION_MT2 = Double.POSITIVE_INFINITY;
         public static final double STDDEV_MULTITAG_MULTIPLIER = 0.5;
 
-        public static final String LIMELIGHT_A_NAME = "limelight-reze";
+        public static final String LIMELIGHT_A_NAME = "limelight-gojo";
         public static final String LIMELIGHT_B_NAME = "limelight-yoru";
     }
 
@@ -578,6 +588,45 @@ public final class Constants {
         // Trajectory solver constants
         public static final int SOLVER_ITERATION_COUNT = 6;
         public static final double SOLVER_FIXED_ANGLE_DEBUG = 55.0;
+    }
+
+    public static final class DToTConstants {
+
+        public static final double HALF_Y_AXIS = 4.1;
+        public static final double X_VELOCITY = 1;
+        public static final double Y_VELOCITY = 0;
+        public static final double TIME_OUT = 2;
+
+        public static final double X_CONTROLLER_KP = 0.35;
+        public static final double X_CONTROLLER_KI = 0;
+        public static final double X_CONTROLLER_KD = 0;
+        public static final double Y_CONTROLLER_KP = 0.35;
+        public static final double Y_CONTROLLER_KI = 0;
+        public static final double Y_CONTROLLER_KD = 0;
+        public static final double THETA_KP = 0.6;
+        public static final double THETA_KI = 0;
+        public static final double THETA_KD = 0;
+        public static final double X_ERROR_TOLERANCE = 0.042;
+        public static final double Y_ERROR_TOLERANCE = 0.04;
+        public static final double THETA_ERROR_TOLERANCE = 2;
+        public static final double MAX_POWER = 0.4;
+        public static final double JOYSTICK_DEADBAND = 0.15;
+        public static final Translation2d rightAlliance = new Translation2d(13, 0.6);
+        public static final Translation2d leftAlliance = new Translation2d(13, 7.4);
+        public static final Translation2d rightNeutral = new Translation2d(10.5, 0.6);
+        public static final Translation2d leftNeutral = new Translation2d(10.5, 7.4);
+
+        public static final List<Translation2d> targetPointRed = 
+            List.of(
+                DToTConstants.leftAlliance, 
+                DToTConstants.rightAlliance, 
+                DToTConstants.leftNeutral, 
+                DToTConstants.rightNeutral
+            );
+
+        public static final List<Translation2d> targetPointblue = DToTConstants.targetPointRed.stream().map(p -> new Translation2d(FieldConstants.fieldLength - p.getX(),p.getY())).toList();
+
+
     }
 
 }

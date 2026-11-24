@@ -341,8 +341,7 @@ public class Swerve extends TunerSwerveDrivetrain implements Subsystem {
     }  
 
     public void resetGyro() {
-        resetRotation(new Rotation2d());
-    }
+        getPigeon2().reset();    }
 
     public void setSpeedMultiplier(double speedMultiplier) {
         SwerveConstants.SPEED_MULTIPLIER = speedMultiplier;

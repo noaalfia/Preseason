@@ -27,6 +27,7 @@ public class LimelightMT2 implements PoseObserver{
         this.stdDevsCalculation = stdDevsCalculation;
         this.limelightIOGeneric = limelightIOGeneric;
         this.robotYaw = robotYaw;
+        limelightIOGeneric.setMode();
     }
 
     @Override

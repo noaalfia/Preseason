@@ -33,7 +33,7 @@ import frc.robot.Constants.JoystickConstants;
 import frc.robot.Constants.SwerveConstants;
 import frc.robot.Constants.SwerveConstants.RobotDrivetrain;
 import frc.robot.Constants.VisionConstants;
-import frc.robot.commands.CloseAndHoldIntake;
+import frc.robot.Constants.DToTConstants;
 import frc.robot.subsystems.Superstructure;
 import frc.robot.subsystems.Hood.Hood;
 import frc.robot.subsystems.Hood.HoodIOSim;
@@ -59,6 +59,9 @@ import frc.robot.subsystems.Drivebase.TunerConstantsB;
 import frc.robot.subsystems.vision.limelight.LimelightIOGeneric;
 import frc.robot.subsystems.vision.limelight.LimelightMT2;
 import frc.robot.subsystems.vision.limelight.StdDevsCalculator;
+import frc.robot.commands.DriveToTower;
+import frc.robot.commands.DriveToTrench;
+
 
 import org.littletonrobotics.junction.Logger;
 
@@ -85,7 +88,7 @@ public class RobotContainer {
     	if(SwerveConstants.CURRENT_DRIVETRAIN == RobotDrivetrain.DrivetrainA) {
 			drivetrain = TunerConstantsA.createDrivetrain(
 				List.of(
-						new LimelightMT2(
+						new LimelightMT2(	
 								new LimelightIOGeneric(VisionConstants.LIMELIGHT_A_NAME),
 								new StdDevsCalculator()::calculateSTDDevsMT2,
 								() -> drivetrain.getState().Pose.getRotation()
@@ -123,7 +126,7 @@ public class RobotContainer {
 		aimAtPose = new AimAtPose();
 
 		indexer.setDefaultCommand(indexer.setAllIndexer(IndexerConstants.DORITO_REST_POWER, IndexerConstants.SHOOTER_REST_POWER, IndexerConstants.SPIN_REST_POWER));
-		shooter.setDefaultCommand(shooter.setBothVelocity(ShooterConstants.IDLE_VELOCITY));
+		shooter.setDefaultCommand(shooter.setBothVelocity(0));
 		hood.setDefaultCommand(hood.setBothAngle(HoodConstants.MIN_ANGLE));
 		intake.setDefaultCommand(intake.setSpinPercentageOutput(0));
 		intakeShoulder.setDefaultCommand(intakeShoulder.setGatePosition(IntakeConstants.OPEN_POSITION));
@@ -168,7 +171,8 @@ public class RobotContainer {
 
 		drivetrain.setDefaultCommand(
 			drivetrain.applyRequest(() -> drive.withVelocityX(joystick.getLeftY() * SwerveConstants.MAX_SPEED * -1)
-					.withVelocityY(joystick.getLeftX() * SwerveConstants.MAX_SPEED * -1)
+					.withVelocityY(
+						joystick.getLeftX() * SwerveConstants.MAX_SPEED * -1)
 					.withRotationalRate(joystick.getRightX() * SwerveConstants.MAX_ANGULAR_RATE * -1)
 			)
 		);
@@ -179,7 +183,8 @@ public class RobotContainer {
 		Logger.recordOutput("left feed target", AimConstants.LEFT_FEED_TARGET_POSE);
 
 		Logger.recordOutput("Auto Aim Command/Distance From Hub", AimAtPose.getDistanceFromTarget(drivetrain.getState().Pose).getNorm());
-		new JoystickButton(joystick, JoystickButtons.Option.buttonIndex).onTrue(drivetrain.runOnce(() -> drivetrain.resetGyro()));
+		// new JoystickButton(joystick, JoystickButtons.Option.buttonIndex).onTrue(drivetrain.runOnce(() -> drivetrain.resetGyro()));
+		new JoystickButton(joystick, JoystickButtons.Option.buttonIndex).onTrue(drivetrain.runOnce(() -> drivetrain.resetRotation()));
 		driverConfig();
 	}
 
@@ -218,6 +223,9 @@ public class RobotContainer {
 		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.Triangle.buttonIndex).whileTrue(intakeShoulder.resetShoulderPosition());
 		new JoystickButton(joystick, JoystickConstants.JoystickButtons.L2.buttonIndex).whileTrue(intake.setSpinPercentageOutput(IntakeConstants.INTAKE_POWER));
 		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.L2.buttonIndex).whileTrue(indexer.setAllIndexer(-1, 1, 0))
+		new JoystickButton(joystick, JoystickConstants.JoystickButtons.R2.buttonIndex).whileTrue(DriveToTrench.goUnderTrench(drivetrain, () -> joystick.getLeftX(), () -> joystick.getLeftY()));
+		// new JoystickButton(joystick, JoystickButtons.R2.buttonIndex).whileTrue(DriveToTower.goUnderTower(drivetrain, intake, intakeShoulder));
+
 	}
 	
 }

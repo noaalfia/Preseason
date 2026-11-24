@@ -13,7 +13,6 @@ import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.apriltag.AprilTagFields;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
-//! import frc.robot.FieldConstants;
 import frc.robot.subsystems.vision.limelight.LimelightHelpers.PoseEstimate;
 import frc.robot.subsystems.vision.limelight.LimelightHelpers.RawDetection;
 
@@ -44,6 +43,8 @@ public class LimelightIOGeneric implements LimelightIO {
         if(poseEstimate == null) {
             poseEstimate = new LimelightHelpers.PoseEstimate();
         }
+
+
     }
 
     void updatePoseEstimateMT2(){
@@ -79,6 +80,10 @@ public class LimelightIOGeneric implements LimelightIO {
         return LimelightHelpers.getTV(cameraName);
     }
 
+    public void setMode() {
+        LimelightHelpers.SetIMUMode(cameraName, 0);
+    }
+
     public void setRobotOrientation(Rotation2d robotYaw) {
         LimelightHelpers.SetRobotOrientation(
                 cameraName,
@@ -90,6 +95,8 @@ public class LimelightIOGeneric implements LimelightIO {
                 0
         );
     }
+
+    
 
     public void updateInputs(LimelightInputsAutoLogged inputs) {
 
