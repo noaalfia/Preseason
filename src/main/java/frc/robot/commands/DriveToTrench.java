@@ -109,8 +109,8 @@ public class DriveToTrench extends Command {
                 double velocityX = flip * xPower * SwerveConstants.MAX_SPEED;
                 double velocityY = flip * yPower * SwerveConstants.MAX_SPEED;
 
-                double joystickX = -joystickXSupplier.getAsDouble();
-                double joystickY = -joystickYSupplier.getAsDouble();
+                double joystickX = -joystickYSupplier.getAsDouble();
+                double joystickY = -joystickXSupplier.getAsDouble();
                 boolean isDriverOverride = Math.hypot(joystickX, joystickY) > DToTConstants.JOYSTICK_DEADBAND;
 
                 if (isDriverOverride) {
@@ -158,3 +158,4 @@ public class DriveToTrench extends Command {
         }, Set.of(swerve));
     }
 }
+

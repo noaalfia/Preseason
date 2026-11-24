@@ -593,7 +593,7 @@ public final class Constants {
     public static final class DToTConstants {
 
         public static final double HALF_Y_AXIS = 4.1;
-        public static final double X_VELOCITY = 1;
+        public static final double X_VELOCITY = 2;
         public static final double Y_VELOCITY = 0;
         public static final double TIME_OUT = 2;
 
@@ -609,7 +609,7 @@ public final class Constants {
         public static final double X_ERROR_TOLERANCE = 0.042;
         public static final double Y_ERROR_TOLERANCE = 0.04;
         public static final double THETA_ERROR_TOLERANCE = 2;
-        public static final double MAX_POWER = 0.4;
+        public static final double MAX_POWER = 0.5;
         public static final double JOYSTICK_DEADBAND = 0.15;
         public static final Translation2d rightAlliance = new Translation2d(13, 0.6);
         public static final Translation2d leftAlliance = new Translation2d(13, 7.4);
