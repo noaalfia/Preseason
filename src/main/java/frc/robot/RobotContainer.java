@@ -10,7 +10,7 @@ import com.pathplanner.lib.auto.AutoBuilder;
 import com.pathplanner.lib.auto.NamedCommands;
 import com.pathplanner.lib.commands.PathPlannerAuto;
 import com.pathplanner.lib.controllers.PPHolonomicDriveController;
-
+import frc.robot.commands.DriveToTrench;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.wpilibj.PS5Controller;
 import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
@@ -212,14 +212,14 @@ public class RobotContainer {
     }
 
 	public void driverConfig() {
-new JoystickButton(joystick, JoystickConstants.JoystickButtons.R1.buttonIndex).whileTrue(superstructure.sotmShoot(joystick));
-		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.R1.buttonIndex).whileTrue(shooter.setBothVelocity(25).alongWith(indexer.setAllIndexer(IndexerConstants.DORITO_INTAKE_POWER, IndexerConstants.SHOOTER_POWER, IndexerConstants.SPIN_INTAKE_POWER).alongWith(hood.setBothAngle(60))));
+		new JoystickButton(joystick, JoystickConstants.JoystickButtons.R1.buttonIndex).whileTrue(superstructure.sotmShoot(joystick));
 		new JoystickButton(joystick, JoystickConstants.JoystickButtons.Square.buttonIndex).whileTrue(superstructure.shootTrench(joystick));
 		new JoystickButton(joystick, JoystickConstants.JoystickButtons.Triangle.buttonIndex).whileTrue(superstructure.shootClose(joystick));
 		new JoystickButton(joystick, JoystickConstants.JoystickButtons.L1.buttonIndex).whileTrue(superstructure.feed(joystick));
-		new JoystickButton(joystick, JoystickConstants.JoystickButtons.Cross.buttonIndex).whileTrue(indexer.setAllIndexer(1, -1, 1));
+		new JoystickButton(joystick, JoystickConstants.JoystickButtons.Cross.buttonIndex).whileTrue(indexer.setAllIndexer(-1, 1, 1));
 		new JoystickButton(joystick, JoystickConstants.JoystickButtons.Circle.buttonIndex).whileTrue(intakeShoulder.setGatePosition(IntakeConstants.CLOSE_POSITION));
-		new JoystickButton(joystick, JoystickConstants.JoystickButtons.L2.buttonIndex).whileTrue(intake.setSpinPercentageOutput(IntakeConstants.INTAKE_POWER).alongWith(new IntakeHeadingSnap(drivetrain, joystick)));
+		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.L2.buttonIndex).whileTrue(intake.setSpinPercentageOutput(IntakeConstants.INTAKE_POWER));
+		new JoystickButton(joystick, JoystickConstants.JoystickButtons.L2.buttonIndex).whileTrue(DriveToTrench.goUnderTrench(drivetrain, () -> joystick.getLeftX(), () -> joystick.getLeftY()));
+		// .alongWith(new IntakeHeadingSnap(drivetrain, joystick)));
 	}
-	
 }

@@ -165,7 +165,7 @@ public final class Constants {
     }
 
     public static final class IntakeHeadingSnapConstants {
-        public static final double HEADING_KP = 6.5;
+        public static final double HEADING_KP = 2;
         public static final double HEADING_KI = 0.0;
         public static final double HEADING_KD = 0.1;
         public static final double HEADING_KS = 0.25;   
@@ -606,15 +606,15 @@ public final class Constants {
         public static final double THETA_KP = 0.6;
         public static final double THETA_KI = 0;
         public static final double THETA_KD = 0;
-        public static final double X_ERROR_TOLERANCE = 0.042;
-        public static final double Y_ERROR_TOLERANCE = 0.04;
-        public static final double THETA_ERROR_TOLERANCE = 2;
+        public static final double X_ERROR_TOLERANCE = 0.1;
+        public static final double Y_ERROR_TOLERANCE = 0.1;
+        public static final double THETA_ERROR_TOLERANCE = 10;
         public static final double MAX_POWER = 0.5;
         public static final double JOYSTICK_DEADBAND = 0.15;
-        public static final Translation2d rightAlliance = new Translation2d(13, 0.6);
-        public static final Translation2d leftAlliance = new Translation2d(13, 7.4);
+        public static final Translation2d rightAlliance = new Translation2d(13.4, 0.6);
+        public static final Translation2d leftAlliance = new Translation2d(13.4, 7.25);
         public static final Translation2d rightNeutral = new Translation2d(10.5, 0.6);
-        public static final Translation2d leftNeutral = new Translation2d(10.5, 7.4);
+        public static final Translation2d leftNeutral = new Translation2d(10.5, 7.25);
 
         public static final List<Translation2d> targetPointRed = 
             List.of(

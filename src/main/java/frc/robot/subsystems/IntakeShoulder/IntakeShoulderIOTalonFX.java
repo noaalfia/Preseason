@@ -11,6 +11,7 @@ import com.ctre.phoenix6.controls.DutyCycleOut;
 import com.ctre.phoenix6.controls.PositionDutyCycle;
 import com.ctre.phoenix6.controls.VoltageOut;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.signals.InvertedValue;
 
 import edu.wpi.first.units.measure.Angle;
 import edu.wpi.first.units.measure.AngularVelocity;
@@ -34,6 +35,7 @@ public class IntakeShoulderIOTalonFX implements IntakeShoulderIO {
 
     public IntakeShoulderIOTalonFX() {
         gateMotor = new TalonFX(IntakeConstants.GATE_MOTOR_ID);
+        
 
         Slot0Configs pidConfigs = new Slot0Configs()
             .withKP(IntakeConstants.KP)
@@ -42,6 +44,7 @@ public class IntakeShoulderIOTalonFX implements IntakeShoulderIO {
         MotorOutputConfigs gateConfig = new MotorOutputConfigs();
         gateConfig.PeakForwardDutyCycle = IntakeConstants.MAX_POWER;
         gateConfig.PeakReverseDutyCycle = IntakeConstants.MIN_POWER;
+        gateConfig.Inverted = InvertedValue.Clockwise_Positive;
 
         SoftwareLimitSwitchConfigs limitSwitchConfig = new SoftwareLimitSwitchConfigs();
         limitSwitchConfig.ForwardSoftLimitThreshold = IntakeConstants.MAX_POSITION;
