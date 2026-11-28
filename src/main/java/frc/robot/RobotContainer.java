@@ -212,24 +212,14 @@ public class RobotContainer {
     }
 
 	public void driverConfig() {
-		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.L2.buttonIndex).whileTrue(intakeShoulder.setGatePosition(IntakeConstants.OPEN\][_POSITION));
-		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.R1.buttonIndex).whileTrue(superstructure.sotmShoot(joystick));
+new JoystickButton(joystick, JoystickConstants.JoystickButtons.R1.buttonIndex).whileTrue(superstructure.sotmShoot(joystick));
 		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.R1.buttonIndex).whileTrue(shooter.setBothVelocity(25).alongWith(indexer.setAllIndexer(IndexerConstants.DORITO_INTAKE_POWER, IndexerConstants.SHOOTER_POWER, IndexerConstants.SPIN_INTAKE_POWER).alongWith(hood.setBothAngle(60))));
-		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.Square.buttonIndex).whileTrue(superstructure.shootTrench(joystick));
-		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.Triangle.buttonIndex).whileTrue(superstructure.shootClose(joystick));
-		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.L1.buttonIndex).whileTrue(superstructure.feed(joystick));
-		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.Cross.buttonIndex).whileTrue(indexer.setAllIndexer(1, -1, 1));
-		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.Circle.buttonIndex).whileTrue(intakeShoulder.setGatePosition(IntakeConstants.CLOSE_POSITION));
-		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.Triangle.buttonIndex).whileTrue(intakeShoulder.resetShoulderPosition());
+		new JoystickButton(joystick, JoystickConstants.JoystickButtons.Square.buttonIndex).whileTrue(superstructure.shootTrench(joystick));
+		new JoystickButton(joystick, JoystickConstants.JoystickButtons.Triangle.buttonIndex).whileTrue(superstructure.shootClose(joystick));
+		new JoystickButton(joystick, JoystickConstants.JoystickButtons.L1.buttonIndex).whileTrue(superstructure.feed(joystick));
+		new JoystickButton(joystick, JoystickConstants.JoystickButtons.Cross.buttonIndex).whileTrue(indexer.setAllIndexer(1, -1, 1));
+		new JoystickButton(joystick, JoystickConstants.JoystickButtons.Circle.buttonIndex).whileTrue(intakeShoulder.setGatePosition(IntakeConstants.CLOSE_POSITION));
 		new JoystickButton(joystick, JoystickConstants.JoystickButtons.L2.buttonIndex).whileTrue(intake.setSpinPercentageOutput(IntakeConstants.INTAKE_POWER).alongWith(new IntakeHeadingSnap(drivetrain, joystick)));
-		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.L2.buttonIndex).whileTrue(indexer.setAllIndexer(-1, 1, 0))
-		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.R2.buttonIndex).whileTrue(DriveToTrench.goUnderTrench(drivetrain, () -> joystick.getLeftX(), () -> joystick.getLeftY()));
-		// new JoystickButton(joystick, JoystickButtons.R2.buttonIndex).whileTrue(DriveToTower.goUnderTower(drivetrain, intake, intakeShoulder));
-		// new JoystickButton(joystick, JoystickConstants.JoystickButtons.L2.buttonIndex).whileTrue(intakeShoulder.close());
-		new JoystickButton(joystick, JoystickConstants.JoystickButtons.R2.buttonIndex).whileTrue(intakeShoulder.open());
-
-
-
 	}
 	
 }

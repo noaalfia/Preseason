@@ -1,6 +1,5 @@
 package frc.robot.commands;
 
-import java.util.List;
 import java.util.Set;
 import java.util.function.DoubleSupplier;
 import org.littletonrobotics.junction.Logger;
@@ -10,17 +9,15 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Translation2d;
 import edu.wpi.first.wpilibj.DriverStation;
-import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.Commands;
 import frc.lib.utils.AllianceFlip;
 import frc.lib.utils.MotorUtils.Clamp;
 import frc.robot.Constants.SwerveConstants;
-import frc.robot.FieldConstants;
 import frc.robot.subsystems.Drivebase.Swerve;
 import frc.robot.Constants.DToTConstants;;
 
-public class DriveToTrench extends Command {
+public class DriveToTrench {
 
     public static Translation2d findClosestTrench(Swerve swerve) {
         // double y = swerve.getState().Pose.getY();
