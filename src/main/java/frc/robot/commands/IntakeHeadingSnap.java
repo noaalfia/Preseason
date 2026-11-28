@@ -5,6 +5,8 @@ import com.ctre.phoenix6.swerve.SwerveRequest;
 import edu.wpi.first.math.MathUtil;
 import edu.wpi.first.math.controller.PIDController;
 import edu.wpi.first.math.geometry.Rotation2d;
+import edu.wpi.first.wpilibj.DriverStation;
+import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.PS5Controller;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.Constants.IntakeHeadingSnapConstants;
@@ -49,7 +51,10 @@ public class IntakeHeadingSnap extends Command {
         double rawY = -joystick.getLeftX();
 
         if (Math.hypot(rawX, rawY) > 0.1) {
-            targetHeading = Rotation2d.fromRadians(Math.atan2(rawY, rawX));
+            Rotation2d driverHeading = Rotation2d.fromRadians(Math.atan2(rawY, rawX));
+            
+            boolean isRed = DriverStation.getAlliance().orElse(Alliance.Blue) == Alliance.Red;
+            targetHeading = isRed ? driverHeading.plus(Rotation2d.k180deg) : driverHeading;
         }
 
         Rotation2d currentHeading = swerve.getState().Pose.getRotation();
