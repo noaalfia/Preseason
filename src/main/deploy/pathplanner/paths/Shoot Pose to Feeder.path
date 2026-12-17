@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 1.7762206572769963,
+        "y": 1.7249178403755878
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 0.9504057584007752,
+        "y": 0.7871479619296132
+      },
+      "isLocked": false,
+      "linkedName": "Shoot Pose Right"
+    },
+    {
+      "anchor": {
+        "x": 0.3386019971469325,
+        "y": 0.6603638497652582
+      },
+      "prevControl": {
+        "x": 0.1016455522925277,
+        "y": 0.5806666525625873
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Feeder pose"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.5,
+    "maxAcceleration": 4.5,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "reversed": false,
+  "folder": "Feeder",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 44.35625428582462
+  },
+  "useDefaultConstraints": true
+}

@@ -1,0 +1,68 @@
+{
+  "version": "2025.0",
+  "command": {
+    "type": "sequential",
+    "data": {
+      "commands": [
+        {
+          "type": "deadline",
+          "data": {
+            "commands": [
+              {
+                "type": "path",
+                "data": {
+                  "pathName": "BUMP Left Shoot to Neutral"
+                }
+              },
+              {
+                "type": "named",
+                "data": {
+                  "name": "IntakeAutoRun"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "path",
+          "data": {
+            "pathName": "BUMP Neutral to Left Shoot"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "UsePathplanner"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "shootAuto"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "DefaultPosition"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "IntakeClose"
+          }
+        },
+        {
+          "type": "named",
+          "data": {
+            "name": "shootAuto"
+          }
+        }
+      ]
+    }
+  },
+  "resetOdom": true,
+  "folder": null,
+  "choreoAuto": false
+}

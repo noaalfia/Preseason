@@ -1,0 +1,54 @@
+{
+  "version": "2025.0",
+  "waypoints": [
+    {
+      "anchor": {
+        "x": 1.1362921348314603,
+        "y": 5.95091011235955
+      },
+      "prevControl": null,
+      "nextControl": {
+        "x": 1.5745056179775276,
+        "y": 5.940719101123595
+      },
+      "isLocked": false,
+      "linkedName": "Depot"
+    },
+    {
+      "anchor": {
+        "x": 2.2165393258426964,
+        "y": 5.533078651685393
+      },
+      "prevControl": {
+        "x": 1.4012584269662918,
+        "y": 5.930528089887641
+      },
+      "nextControl": null,
+      "isLocked": false,
+      "linkedName": "Depot S Pose"
+    }
+  ],
+  "rotationTargets": [],
+  "constraintZones": [],
+  "pointTowardsZones": [],
+  "eventMarkers": [],
+  "globalConstraints": {
+    "maxVelocity": 4.5,
+    "maxAcceleration": 4.5,
+    "maxAngularVelocity": 540.0,
+    "maxAngularAcceleration": 720.0,
+    "nominalVoltage": 12.0,
+    "unlimited": false
+  },
+  "goalEndState": {
+    "velocity": 0,
+    "rotation": -32.96940390346216
+  },
+  "reversed": false,
+  "folder": "Depot",
+  "idealStartingState": {
+    "velocity": 0,
+    "rotation": 0.0
+  },
+  "useDefaultConstraints": true
+}
