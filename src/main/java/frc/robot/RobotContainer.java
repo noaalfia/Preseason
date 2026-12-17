@@ -1,13 +1,58 @@
 package frc.robot;
 
+import com.ctre.phoenix6.swerve.SwerveModule;
+import com.ctre.phoenix6.swerve.SwerveRequest;
+import edu.wpi.first.wpilibj.PS5Controller;
 import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj2.command.button.JoystickButton;
+import frc.robot.Constants.JoystickConstants;
+import frc.robot.Constants.JoystickConstants.JoystickButtons;
+import frc.robot.Constants.SwerveConstants;
+import frc.robot.Constants.SwerveConstants.RobotDrivetrain;
+import frc.robot.subsystems.Drivebase.Swerve;
+import frc.robot.subsystems.Drivebase.TunerConstantsA;
+import frc.robot.subsystems.Drivebase.TunerConstantsB;
+import java.util.List;
 
 /**
- * EMPTY PROJECT for the loop overrun tests: nothing is created here.
- * Every test/* branch starts from this project and copies in only what it tests.
+ * LOOP OVERRUN TEST BRANCH: test/swerve-only
+ * Only the swerve drivetrain, WITHOUT limelights.
+ * This branch started from an empty project; only the files this test needs were copied in.
  */
 public class RobotContainer {
-    public RobotContainer() {}
+    private final PS5Controller joystick = new PS5Controller(JoystickConstants.JOYSTICK_PORT);
+
+    public RobotContainer() {
+        createSwerveNoVision();
+    }
+
+    private Swerve drivetrain;
+
+    private void createSwerveNoVision() {
+        // Same drivetrain as the original code, but with an EMPTY limelight list
+        if (SwerveConstants.CURRENT_DRIVETRAIN == RobotDrivetrain.DrivetrainA) {
+            drivetrain = TunerConstantsA.createDrivetrain(List.of());
+        } else {
+            drivetrain = TunerConstantsB.createDrivetrain(List.of());
+        }
+        bindDrive();
+    }
+
+    private void bindDrive() {
+        // Same driving as the original code
+        SwerveRequest.FieldCentric drive = new SwerveRequest.FieldCentric()
+                .withDeadband(SwerveConstants.MAX_SPEED * 0.1)
+                .withRotationalDeadband(SwerveConstants.MAX_SPEED * 0.1)
+                .withDriveRequestType(SwerveModule.DriveRequestType.OpenLoopVoltage);
+
+        drivetrain.setDefaultCommand(
+            drivetrain.applyRequest(() -> drive.withVelocityX(joystick.getLeftY() * SwerveConstants.MAX_SPEED * -1)
+                    .withVelocityY(joystick.getLeftX() * SwerveConstants.MAX_SPEED * -1)
+                    .withRotationalRate(joystick.getRightX() * SwerveConstants.MAX_ANGULAR_RATE * -1)
+            )
+        );
+        new JoystickButton(joystick, JoystickButtons.Option.buttonIndex).onTrue(drivetrain.runOnce(() -> drivetrain.resetRotation()));
+    }
 
     public Command getAutonomousCommand() {
         return null;
