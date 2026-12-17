@@ -1,13 +1,23 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.subsystems.Dashboard.DashboardManager;
 
 /**
- * EMPTY PROJECT for the loop overrun tests: nothing is created here.
- * Every test/* branch starts from this project and copies in only what it tests.
+ * LOOP OVERRUN TEST BRANCH: test/dashboard
+ * Only the DashboardManager.
+ * This branch started from an empty project; only the files this test needs were copied in.
  */
 public class RobotContainer {
-    public RobotContainer() {}
+
+    public RobotContainer() {
+        createDashboard();
+    }
+
+    private DashboardManager dashboardManager;
+    private void createDashboard() {
+        dashboardManager = new DashboardManager();
+    }
 
     public Command getAutonomousCommand() {
         return null;
