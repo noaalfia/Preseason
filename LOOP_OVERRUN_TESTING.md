@@ -19,6 +19,7 @@ and it creates only what is being tested. Code that isn't created – doesn't ru
 | `test/hood` | Only Hood |
 | `test/all-mechanisms` | All 5 mechanisms together, no swerve |
 | `test/dashboard` | Only DashboardManager |
+| `test/sim-mechanisms` | **Full code** (like main), but the 5 mechanisms always use the simulation (IOSim), even on the real robot. Swerve stays real |
 
 ## Recommended order
 1. `base/empty` – if there's an overrun here too, the problem is in Robot.java / logging and not in a subsystem.
@@ -27,3 +28,8 @@ and it creates only what is being tested. Code that isn't created – doesn't ru
 3. If no single branch overruns but `main` does – it's the combination (CAN load / logging volume). Then try `test/all-mechanisms` and `test/swerve-with-limelight`.
 
 To test a combination: create a branch from `base/empty` and merge in the RobotContainer lines from the relevant branches.
+
+## Testing the simulations (`test/sim-mechanisms`)
+The code is like `main`, except that the Indexer, Shooter, Intake, IntakeShoulder and Hood always use the IOSim classes (pure math, no CAN communication) instead of IOTalonFX.
+- **On the robot:** the mechanisms won't move (only swerve drives). If the loop overrun disappears here but exists on `main`, the problem is in the communication with the motors (IOTalonFX / CAN). If it stays, the problem is in the code or in the simulation calculations.
+- **In simulation on a computer:** it behaves the same as `main`, and you can see the loop time in AdvantageScope under `LoggedRobot/FullCycleMS` and `LoggedRobot/UserCodeMS`.
