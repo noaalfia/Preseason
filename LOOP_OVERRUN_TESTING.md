@@ -1,38 +1,38 @@
 # Finding the loop overrun – test branches
 
-`main` = the full code (the latest state of the `2026-Offseason` branch).
+`main` = the full code (the latest state of the `2026-Offseason` branch from the Sycamore repo).
 
-Each test branch is built on `base/empty` and contains **only the code files that this test needs**. Everything else has been deleted.
-- `base/empty`: only `Main.java`, `Robot.java` (exactly like the original) and an empty `RobotContainer.java`.
-- In the other branches, `RobotContainer.java` creates only what is being tested (the lines are copied from the original), plus the classes that code depends on.
-- Branches without swerve: the PathPlanner files are deleted, and in `Constants.java` the line `MAX_SPEED` gets the number 5.10 directly (the same value as `TunerConstantsB.kSpeedAt12Volts`) so the whole drivetrain doesn't have to be pulled in.
-- Branches with swerve also contain the limelight classes, because `Swerve.java` imports them. In `test/swerve-only` they are created with an empty list, so they don't run.
+## How the branches are built
+- **`base/empty`** – an empty project with its own history: WPILib build files, vendordeps, `Main.java` and `Robot.java` (exactly like the original) and an empty `RobotContainer.java`.
+- **Every `test/*` branch** starts from `base/empty` and has **one** commit that copies in from the original code only the files that its test needs. The commit message lists the copied files.
+- The files are copied **without changes**. The only exceptions:
+  - `RobotContainer.java` – written for each test, and creates only what is being tested (the lines are copied from the original RobotContainer).
+  - In branches **without swerve**, in `Constants.java` the line `MAX_SPEED` gets the number `5.10` directly (the same value as `TunerConstantsB.kSpeedAt12Volts`), because otherwise the whole drivetrain and the limelights would have to be copied in.
+- Swerve uses TunerConstants **A** (`CURRENT_DRIVETRAIN = DrivetrainA` in Constants, the "Ryuk" CAN bus), like the original.
 
-| Branch | What runs |
+## The branches
+| Branch | What's in it |
 |---|---|
-| `base/empty` | Nothing. Only Robot.java + AdvantageKit logging |
-| `test/limelight-only` | Only the limelights (polled every loop, no swerve) |
-| `test/swerve-only` | Only swerve (CTRE + PathPlanner AutoBuilder), no limelights |
-| `test/swerve-with-limelight` | Swerve + limelights, like the original |
-| `test/swerve-sotm` | Swerve (no limelights) + SOTM |
-| `test/indexer` | Only Indexer |
+| `base/empty` | Nothing – only Robot.java + AdvantageKit logging |
 | `test/shooter` | Only Shooter |
+| `test/hood` | Only Hood |
+| `test/indexer` | Only Indexer |
 | `test/intake` | Only Intake |
 | `test/intake-shoulder` | Only IntakeShoulder |
-| `test/hood` | Only Hood |
-| `test/all-mechanisms` | All 5 mechanisms together, no swerve |
 | `test/dashboard` | Only DashboardManager |
-| `test/sim-mechanisms` | **Full code** (like main), but the 5 mechanisms always use the simulation (IOSim), even on the real robot. Swerve stays real |
+| `test/all-mechanisms` | The 5 mechanisms together (real motors), no swerve and no limelight |
+| `test/all-sims` | **Simulation** of the 5 mechanisms (only the IOSim classes, even on the real robot – the motors won't move) |
+| `test/limelight-only` | Only the limelights, **without** swerve |
+| `test/swerve-with-limelight` | Swerve **with** the limelights, like the original |
+| `test/swerve-only` | Only swerve, without limelights* |
+| `test/swerve-sotm` | Swerve (without limelights) + SOTM* |
+
+\* `Swerve.java` imports the limelight classes, so their files are in the branch, but they are created with an empty list and don't run.
+
+Only swerve has buttons (driving + gyro reset with Option). The mechanisms run their default command only, like in the original.
 
 ## Recommended order
-1. `base/empty` – if there's an overrun here too, the problem is in Robot.java / logging and not in a subsystem.
-2. Each branch on its own, and watch the Driver Station for `Loop time of 0.02s overrun` messages,
-   plus the per-subsystem timing breakdown that the CommandScheduler prints (`SubsystemName.periodic(): X.XXXs`).
-3. If no single branch overruns but `main` does – it's the combination (CAN load / logging volume). Then try `test/all-mechanisms` and `test/swerve-with-limelight`.
-
-To test a combination: merge the relevant branches (for example `git merge test/shooter` from inside `test/hood`) and resolve the conflict in RobotContainer.
-
-## Testing the simulations (`test/sim-mechanisms`)
-The code is like `main`, except that the Indexer, Shooter, Intake, IntakeShoulder and Hood always use the IOSim classes (pure math, no CAN communication) instead of IOTalonFX.
-- **On the robot:** the mechanisms won't move (only swerve drives). If the loop overrun disappears here but exists on `main`, the problem is in the communication with the motors (IOTalonFX / CAN). If it stays, the problem is in the code or in the simulation calculations.
-- **In simulation on a computer:** it behaves the same as `main`, and you can see the loop time in AdvantageScope under `LoggedRobot/FullCycleMS` and `LoggedRobot/UserCodeMS`.
+1. `base/empty` – if it overruns here too, the problem is in Robot.java / logging.
+2. Each branch on its own; watch the Driver Station for `Loop time of 0.02s overrun` and the per-subsystem breakdown that the CommandScheduler prints. In AdvantageScope: `LoggedRobot/FullCycleMS`, `LoggedRobot/UserCodeMS`.
+3. Compare `test/all-mechanisms` and `test/all-sims`: if only the real one overruns, the problem is in the communication with the motors (CAN).
+4. If no single branch overruns but `main` does, it's the combination, or the buttons/commands that exist only in `main`.
