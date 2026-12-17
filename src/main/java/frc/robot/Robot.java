@@ -33,8 +33,6 @@ public class Robot extends LoggedRobot {
         Logger.start(); // Start logging! No more data receivers, replay sources, or metadata values may be added.
 
         m_robotContainer = new RobotContainer();
-
-        SimLoopTest.startIfRequested(); // simulation only, see SimLoopTest.java
     }
 
     public void runReplay() {
@@ -51,9 +49,7 @@ public class Robot extends LoggedRobot {
 
     @Override
     public void robotPeriodic() {
-        SimLoopTest.loopStart(); // simulation only
-        CommandScheduler.getInstance().run();
-        SimLoopTest.loopEnd(); // simulation only
+        CommandScheduler.getInstance().run(); 
     }
 
     @Override

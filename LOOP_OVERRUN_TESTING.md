@@ -27,29 +27,3 @@ and it creates only what is being tested. Code that isn't created – doesn't ru
 3. If no single branch overruns but `main` does – it's the combination (CAN load / logging volume). Then try `test/all-mechanisms` and `test/swerve-with-limelight`.
 
 To test a combination: create a branch from `base/empty` and merge in the RobotContainer lines from the relevant branches.
-
-## Simulation-only test (SimLoopTest)
-`SimLoopTest.java` runs **only in simulation** (on the real robot it does nothing). It enables the robot in teleop, measures every loop, prints a summary and exits.
-
-- Every branch: `bash sim-loop-test.sh 20` (Linux/Mac/Git Bash)
-- One branch on Windows (PowerShell): `$env:SIM_LOOP_TEST_SECONDS=20; ./gradlew simulateJava`
-
-In simulation Robot.java turns off timing, so loops run back to back and you can see how much each one really costs.
-
-### First results (Linux computer, 20 seconds per branch)
-| Branch | Average full loop | Average scheduler | Max loop |
-|---|---|---|---|
-| base/empty | 0.04ms | 0.00ms | 5.70ms |
-| test/dashboard | 0.05ms | 0.01ms | 7.01ms |
-| test/indexer / shooter / intake / hood / intake-shoulder | 0.05–0.06ms | 0.01ms | 4–11ms |
-| test/all-mechanisms | 0.08ms | 0.04ms | 5.72ms |
-| test/limelight-only | 0.07ms | 0.03ms | 6.12ms |
-| test/swerve-only | 0.22ms | 0.01ms | 8.90ms |
-| test/swerve-with-limelight | 0.23ms | 0.04ms | 7.05ms |
-| test/swerve-sotm | 0.34ms | 0.14ms | 8.88ms |
-| main (everything) | 0.47ms | 0.24ms | 11.77ms |
-
-No branch went over 20ms in simulation. What we learn from this:
-- The heaviest part in **code** is swerve (mostly logging and the CTRE sim) and SOTM above it. Mechanisms and limelight are light.
-- The robot computer (roboRIO) is many times slower than a PC, and in simulation there are no real CAN calls and no data from the limelight.
-  So a loop that takes 0.5ms with 11ms spikes here can definitely overrun on the robot. Use the simulation for **comparing** branches, and use the robot for the final answer.
