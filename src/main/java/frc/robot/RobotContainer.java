@@ -1,13 +1,26 @@
 package frc.robot;
 
 import edu.wpi.first.wpilibj2.command.Command;
+import frc.robot.subsystems.Shooter.Shooter;
+import frc.robot.subsystems.Shooter.ShooterIOSim;
+import frc.robot.subsystems.Shooter.ShooterIOTalonFX;
 
 /**
- * EMPTY PROJECT for the loop overrun tests: nothing is created here.
- * Every test/* branch starts from this project and copies in only what it tests.
+ * LOOP OVERRUN TEST BRANCH: test/shooter
+ * Only the Shooter (with its default command).
+ * This branch started from an empty project; only the files this test needs were copied in.
  */
 public class RobotContainer {
-    public RobotContainer() {}
+
+    public RobotContainer() {
+        createShooter();
+    }
+
+    private Shooter shooter;
+    private void createShooter() {
+        shooter = new Shooter(Robot.isReal() ? new ShooterIOTalonFX() : new ShooterIOSim());
+        shooter.setDefaultCommand(shooter.setBothVelocity(0));
+    }
 
     public Command getAutonomousCommand() {
         return null;
