@@ -114,11 +114,11 @@ public class RobotContainer {
 
 		}
 
-		indexer = new Indexer(Robot.isReal() ? new IndexerIOTalonFX() : new IndexerIOSim());
-		shooter = new Shooter(Robot.isReal() ? new ShooterIOTalonFX() : new ShooterIOSim());
-		intake = new Intake(Robot.isReal() ? new IntakeIOTalonFX() : new IntakeIOSim());
-		intakeShoulder = new IntakeShoulder(Robot.isReal() ? new IntakeShoulderIOTalonFX() : new IntakeShoulderIOSim());
-		hood = new Hood(Robot.isReal() ? new HoodIOTalonFX() : new HoodIOSim());
+		indexer = new Indexer(new IndexerIOSim()); // SIM TEST: always simulation (original: Robot.isReal() ? new IndexerIOTalonFX() : new IndexerIOSim())
+		shooter = new Shooter(new ShooterIOSim()); // SIM TEST: always simulation (original: Robot.isReal() ? new ShooterIOTalonFX() : new ShooterIOSim())
+		intake = new Intake(new IntakeIOSim()); // SIM TEST: always simulation (original: Robot.isReal() ? new IntakeIOTalonFX() : new IntakeIOSim())
+		intakeShoulder = new IntakeShoulder(new IntakeShoulderIOSim()); // SIM TEST: always simulation (original: Robot.isReal() ? new IntakeShoulderIOTalonFX() : new IntakeShoulderIOSim())
+		hood = new Hood(new HoodIOSim()); // SIM TEST: always simulation (original: Robot.isReal() ? new HoodIOTalonFX() : new HoodIOSim())
 		sotm = new SOTM(drivetrain);
 		dashboardManager = new DashboardManager();
 
