@@ -2,8 +2,11 @@
 
 `main` = the full code (the latest state of the `2026-Offseason` branch).
 
-Each test branch is built on `base/empty`. All the code files exist in it (so everything compiles), **but the only file that changes is `RobotContainer.java`**,
-and it creates only what is being tested. Code that isn't created – doesn't run, so it can't cause a loop overrun.
+Each test branch is built on `base/empty` and contains **only the code files that this test needs**. Everything else has been deleted.
+- `base/empty`: only `Main.java`, `Robot.java` (exactly like the original) and an empty `RobotContainer.java`.
+- In the other branches, `RobotContainer.java` creates only what is being tested (the lines are copied from the original), plus the classes that code depends on.
+- Branches without swerve: the PathPlanner files are deleted, and in `Constants.java` the line `MAX_SPEED` gets the number 5.10 directly (the same value as `TunerConstantsB.kSpeedAt12Volts`) so the whole drivetrain doesn't have to be pulled in.
+- Branches with swerve also contain the limelight classes, because `Swerve.java` imports them. In `test/swerve-only` they are created with an empty list, so they don't run.
 
 | Branch | What runs |
 |---|---|
@@ -27,7 +30,7 @@ and it creates only what is being tested. Code that isn't created – doesn't ru
    plus the per-subsystem timing breakdown that the CommandScheduler prints (`SubsystemName.periodic(): X.XXXs`).
 3. If no single branch overruns but `main` does – it's the combination (CAN load / logging volume). Then try `test/all-mechanisms` and `test/swerve-with-limelight`.
 
-To test a combination: create a branch from `base/empty` and merge in the RobotContainer lines from the relevant branches.
+To test a combination: merge the relevant branches (for example `git merge test/shooter` from inside `test/hood`) and resolve the conflict in RobotContainer.
 
 ## Testing the simulations (`test/sim-mechanisms`)
 The code is like `main`, except that the Indexer, Shooter, Intake, IntakeShoulder and Hood always use the IOSim classes (pure math, no CAN communication) instead of IOTalonFX.
